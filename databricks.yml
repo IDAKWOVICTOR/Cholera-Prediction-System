@@ -1,0 +1,70 @@
+# Databricks Asset Bundle Configuration
+# Cholera Prediction System - Yobe State, Nigeria
+# eHealth Africa - Disease Modelling Unit
+
+bundle:
+  name: cholera_prediction_system
+
+include:
+  - resources/*.yml
+
+# Workspace configuration
+workspace:
+  host: https://1233387161743825.5.gcp.databricks.com  # GCP Databricks workspace
+  root_path: /Workspace/Users/${workspace.current_user.userName}/.bundle/${bundle.name}/${bundle.target}
+
+# Artifacts - notebooks only (no wheel package needed)
+# Notebooks are uploaded directly, no build step required
+
+# Targets for different environments
+targets:
+  # Development environment
+  dev:
+    mode: development
+    default: true
+    workspace:
+      host: https://1233387161743825.5.gcp.databricks.com  # GCP Databricks workspace
+    
+  # Production environment  
+  prod:
+    mode: production
+    workspace:
+      host: https://1233387161743825.5.gcp.databricks.com  # GCP Databricks workspace
+      root_path: /Workspace/Shared/.bundle/${bundle.name}/${bundle.target}
+    # Add production-specific settings
+    run_as:
+      service_principal_name: ${var.service_principal_id}  # Optional: Use service principal
+
+# Variables that can be overridden
+variables:
+  catalog_name:
+    description: Unity Catalog name for data storage (using existing catalog)
+    default: eha
+  
+  schema_name:
+    description: Schema name for cholera prediction data
+    default: cholera_prediction
+  
+  cluster_node_type:
+    description: Node type for compute clusters (GCP)
+    default: n2-highmem-4  # 32 GB Memory, 4 Cores
+  
+  num_workers:
+    description: Number of workers for compute clusters
+    default: 2
+  
+  max_workers:
+    description: Maximum number of workers for autoscaling
+    default: 5
+  
+  cluster_name:
+    description: Existing cluster name to use
+    default: epidemia
+  
+  sql_warehouse_path:
+    description: SQL Warehouse HTTP path for Streamlit/API access
+    default: /sql/1.0/warehouses/b5575df557d1ad9b
+    
+  service_principal_id:
+    description: Service principal ID for production deployment
+    default: ""

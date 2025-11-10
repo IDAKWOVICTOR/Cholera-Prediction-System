@@ -1,0 +1,36 @@
+# Databricks Unity Catalog Volumes Configuration
+# For storing input data, outputs, and models
+
+resources:
+  volumes:
+    # Volume for input data (shapefiles, rasters, Excel files)
+    cholera_input_data:
+      name: input_data_${bundle.target}
+      catalog_name: ${var.catalog_name}
+      schema_name: ${var.schema_name}
+      volume_type: MANAGED
+      comment: "Input data for cholera prediction system - shapefiles, rasters, epidemiological data"
+    
+    # Volume for processed/intermediate data
+    cholera_processed_data:
+      name: processed_data_${bundle.target}
+      catalog_name: ${var.catalog_name}
+      schema_name: ${var.schema_name}
+      volume_type: MANAGED
+      comment: "Processed data - environmental extractions, merged datasets"
+    
+    # Volume for model outputs
+    cholera_model_output:
+      name: model_output_${bundle.target}
+      catalog_name: ${var.catalog_name}
+      schema_name: ${var.schema_name}
+      volume_type: MANAGED
+      comment: "Trained models and scalers"
+    
+    # Volume for predictions and reports
+    cholera_predictions:
+      name: predictions_${bundle.target}
+      catalog_name: ${var.catalog_name}
+      schema_name: ${var.schema_name}
+      volume_type: MANAGED
+      comment: "Prediction results, maps, charts, and PDF reports"

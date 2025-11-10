@@ -1,0 +1,16 @@
+# Databricks CLI Configuration Example
+# Copy this file to ~/.databrickscfg and fill in your credentials
+# DO NOT commit the actual .databrickscfg file to version control
+
+[DEFAULT]
+host = https://adb-<workspace-id>.azuredatabricks.net
+token = <your-personal-access-token>
+
+# Example for multiple profiles:
+# [dev]
+# host = https://adb-<dev-workspace-id>.azuredatabricks.net
+# token = <dev-token>
+
+# [prod]
+# host = https://adb-<prod-workspace-id>.azuredatabricks.net
+# token = <prod-token>

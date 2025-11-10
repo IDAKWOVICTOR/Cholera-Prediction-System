@@ -1,0 +1,110 @@
+# Sensitive files - DO NOT COMMIT
+keys/
+service_account.json
+*.json
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# Virtual Environment
+venv/
+env/
+ENV/
+.venv
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Data files (large files)
+# Data/*.tif - Allow small TIF files under 100MB
+# Data/*.shp - Allow shapefiles
+# Data/*.shx - Allow shapefile index
+# Data/*.dbf - Allow shapefile attributes
+# Data/*.prj - Allow projection files
+# Data/*.cpg - Allow encoding files
+# *.xlsx - Allow sample Excel data
+# *.xls - Allow sample Excel data
+# *.csv - Allow CSV data
+
+# Large TIF files (exceed GitHub 100MB limit) - SPECIFIC FILES ONLY
+nga_general_2020_geotiff/nga_general_2020.tif
+environmental_data/lst_day_mean.tif
+environmental_data/lst_night_mean.tif
+environmental_data/ndvi_mean.tif
+environmental_data/precipitation_mean.tif
+environmental_data/precipitation_total.tif
+rwi.tif
+Data/rwi.tif
+Data/nga_general_2020.tif
+
+# Temporary Excel files
+~$*.xlsx
+~$*.xls
+
+# Output files
+# predictions/ - COMMENTED OUT to include sample predictions for demo
+model_output/
+merged_data/
+environmental_data_excel/
+# *.pdf - Allow PDF reports
+# *.png - Allow logo and images
+*.jpg
+*.jpeg
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Logs
+*.log
+
+# Temporary files
+tmp/
+temp/
+*.tmp
+
+# Streamlit
+.streamlit/secrets.toml
+**/secrets.toml
+!**/secrets.toml.example
+
+# Jupyter Notebook
+.ipynb_checkpoints
+
+# Environment variables
+.env
+.env.local
+
+# Databricks
+.databrickscfg
+.databricks/
+.bundle/
+*.databricks
+databricks.log
+SETUP_YOUR_DATABRICKS.md  # Contains actual credentials
+# Keep example config
+!.databrickscfg.example
