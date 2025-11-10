@@ -14,13 +14,35 @@ DATABRICKS_HTTP_PATH = "/sql/1.0/warehouses/b5575df557d1ad9b"
 DATABRICKS_TOKEN = None  # Set via environment variable or secrets.toml
 
 def get_databricks_token():
-    """Get Databricks token from secrets or environment"""
+    """Get Databricks token with multiple fallback methods"""
+    token = None
+    
+    # Method 1: Try Streamlit secrets (for Streamlit Cloud)
     try:
-        # Try Streamlit secrets first
-        return st.secrets["databricks"]["access_token"]
+        token = st.secrets["databricks"]["access_token"]
+        if token and token != "YOUR_DATABRICKS_TOKEN_HERE":
+            print("✅ Using Databricks token from Streamlit secrets")
+            return token
+    except (KeyError, FileNotFoundError):
+        pass
+    
+    # Method 2: Try environment variable (for local development)
+    try:
+        token = os.environ.get("DATABRICKS_TOKEN")
+        if token:
+            print("✅ Using Databricks token from environment variable")
+            return token
     except:
-        # Use the hardcoded token as fallback
+        pass
+    
+    # Method 3: Try hardcoded fallback (should be None for security)
+    if DATABRICKS_TOKEN and DATABRICKS_TOKEN != "YOUR_DATABRICKS_TOKEN_HERE":
+        print("⚠️ Using hardcoded Databricks token")
         return DATABRICKS_TOKEN
+    
+    # Method 4: Show helpful error message
+    print("❌ No valid Databricks token found")
+    return None
 
 def get_databricks_connection():
     """Create connection to Databricks SQL Warehouse"""
@@ -308,19 +330,50 @@ def get_historical_predictions():
     return query_databricks(query)
 
 def check_databricks_connection():
-    """Test Databricks connection"""
-    conn = None
+    """Test if we can connect to Databricks with detailed feedback"""
     try:
-        conn = get_databricks_connection()
-        if not conn:
+        token = get_databricks_token()
+        if not token:
+            st.error("❌ No valid authentication settings!")
+            st.info("💡 **Setup Instructions:**")
+            with st.expander("🔧 Local Development"):
+                st.code("""
+# Option 1: Environment Variable
+export DATABRICKS_TOKEN="your_token_here"
+
+# Option 2: Create secrets.toml
+# File: streamlit_app/.streamlit/secrets.toml
+[databricks]
+access_token = "your_token_here"
+                """)
+            with st.expander("☁️ Streamlit Cloud"):
+                st.code("""
+# In Streamlit Cloud Dashboard:
+# Settings > Secrets > Add:
+
+[databricks]
+server_hostname = "1233387161743825.5.gcp.databricks.com"
+http_path = "/sql/1.0/warehouses/b5575df557d1ad9b"
+access_token = "your_token_here"
+
+[unity_catalog]
+catalog_name = "eha"
+schema_name = "cholera_prediction"
+                """)
             return False
-        
-        cursor = conn.cursor()
-        cursor.execute("SELECT 1 as test")
-        result = cursor.fetchone()
-        
-        return True if result and result[0] == 1 else False
+            
+        conn = get_databricks_connection()
+        if conn:
+            cursor = conn.cursor()
+            cursor.execute("SELECT 1")
+            result = cursor.fetchone()
+            cursor.close()
+            conn.close()
+            if result:
+                print("✅ Databricks connection successful")
+                return True
     except Exception as e:
+        st.error(f"❌ Connection failed: {str(e)}")
         print(f"Connection test failed: {e}")
         return False
     finally:
